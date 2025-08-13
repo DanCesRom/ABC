@@ -196,7 +196,7 @@ LOGGING = {
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
 #Email Stuff
 
@@ -209,6 +209,8 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 # Make the session expire after 2 weeks (in seconds)
-SESSION_COOKIE_AGE = 600
+SESSION_COOKIE_AGE = 600 #10 minutos aqui ahora mismo
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
-ENCRYPTION_KEY = '3fpLbeHvqiOdNv_S9Q10swoyGTsCBuCC70dBbsqXBc4='
+
+# Security
+ENCRYPTION_KEY = os.getenv('ENCRYPTION_KEY')
